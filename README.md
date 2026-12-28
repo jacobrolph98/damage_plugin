@@ -3,7 +3,16 @@ This library provides various components, messages & systems to handle the stora
 let npc_entity = commands.spawn((
     Name::new("NPC"),
     Health(100.),
-    MaxHealth(100.), // Optional but recommended
+    // Optional components
+    MaxHealth(100.), // Recommended to cap healing to reasonable levels
+    MinDamage(5.), // Damage under this value will be ignored
+    MaxDamage(20.), //Damage over this value will be reduced to this value
+    DamageMultiplier(2.), // Incoming damage will be multiplied by 2
+    HealMultiplier(2.), // Incoming healing will be multiplied by 2
+    Armour { // Halves incoming damage given this rating
+            rating: 2.,
+            formula: |damage, rating| damage * (1.0 / rating)
+        },
 )).id();
 
 damage_msg.write(DamageMessage {
